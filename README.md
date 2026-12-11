@@ -13,3 +13,8 @@ Objetivos -> Muestra una lista de los objetivos establecidos hasta el momento (P
 Registros -> Donde el usuario registra de manera manual el desempeño físico o actividades realizadas (el desempeño en los ejercicios puede constar de repeticiones, carga, series, etc. y en actividades puede ser si se realizó o no, también pueden ser registros de las calorías consumidas diariamente)
 
 Resumen visual/Atajo/Preferencias -> Elemento gráfico Always On Screen que muestra visualmente la información de algún menú/parámetro que le interese especialmente al usuario. Por default sería un calendario con las actividades programadas o cosas por hacer (asistencia al gimnasio o grupo muscular), pero cuenta con la característica de ser swipeable (similar a los escritorios múltiples en las computadoras o pantallas virtuales en los celulares) por lo que es posible que el usuario modifique lo que se muestra aquí (Pueden mostrarse gráficas de progreso de alguna actividad o parámetro, la lista de compras de ingredientes, etc.).
+
+
+HEX COLOR CODES para el proyecto 
+Usar solo esos, cuando se requieran otros, hacerlo con otros pero pedir confirmación de aprobación (solo para mantener o eliminar el cambio, no para aprobar su realización)
+251101 104F55 81A3B3 B2D0BC F4FDD9
