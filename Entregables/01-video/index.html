@@ -67,6 +67,12 @@ p.lead{font-size:40px;line-height:1.35;max-width:1300px;margin-top:34px;font-wei
 .steps .s{flex:1;background:var(--alba);color:var(--tierra);border-radius:26px;padding:26px 28px;font-size:27px;line-height:1.35}
 .steps .s b{display:block;font-size:32px;color:var(--laguna);margin-bottom:6px}
 .arrow{align-self:center;font-size:44px;color:var(--gold)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 30px;margin-top:30px}
+.shot{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px rgba(16,79,85,.16);margin:0}
+.shot .bar{height:26px;background:#e9f1d6;display:flex;gap:7px;align-items:center;padding:0 14px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#B2D0BC}
+.shot img{display:block;width:100%;aspect-ratio:1226/760;object-fit:cover;object-position:top}
+.shot figcaption{font-weight:800;font-size:24px;padding:12px 18px;color:var(--laguna)}
 #play{position:fixed;inset:0;display:grid;place-items:center;background:rgba(11,42,45,.55);z-index:20;cursor:pointer;color:#F4FDD9;font:800 28px Manrope,sans-serif}
 #play div{background:#E07A5F;padding:26px 46px;border-radius:999px}
 body.render #play{display:none}
@@ -82,7 +88,7 @@ body.render #play{display:none}
 </section>
 
 <!-- 2 · Problema 9–23 -->
-<section class="scene" data-s="9" data-e="23">
+<section class="scene" data-s="9" data-e="21">
   <div style="display:flex;gap:110px;align-items:center">
     <div style="flex:1">
       <div class="kicker" data-at="0.2">El problema</div>
@@ -100,7 +106,7 @@ body.render #play{display:none}
 </section>
 
 <!-- 3 · Para quién 23–38 -->
-<section class="scene dark" data-s="23" data-e="38">
+<section class="scene dark" data-s="21" data-e="34">
   <div class="kicker" data-at="0.2">Para quién es</div>
   <h2 data-at="0.6">Para personas adultas que quieren <em>moverse mejor</em> y comer simple.</h2>
   <div class="row">
@@ -113,7 +119,7 @@ body.render #play{display:none}
 </section>
 
 <!-- 4 · Qué hace 38–54 -->
-<section class="scene" data-s="38" data-e="54">
+<section class="scene" data-s="34" data-e="48">
   <div class="kicker" data-at="0.2">Qué hace</div>
   <h2 data-at="0.6">Un solo lugar para <em>tu día</em>.</h2>
   <div class="row" style="flex-wrap:wrap;gap:24px;margin-top:44px">
@@ -127,8 +133,22 @@ body.render #play{display:none}
   <p data-at="7" style="font-size:27px;margin-top:34px;font-weight:700;color:var(--laguna)">📚 Respaldo científico: cada cálculo y cada aviso citan su fuente (OMS, ACSM, ADA, ACOG, KDIGO, NICE).</p>
 </section>
 
+<!-- 4b · Así se ve 48–60 -->
+<section class="scene" data-s="48" data-e="60" style="padding-top:80px;padding-bottom:60px">
+  <div class="kicker" data-at="0.2">Así se ve</div>
+  <h2 data-at="0.5" style="font-size:78px">La app, <em>de verdad</em>.</h2>
+  <div class="shots">
+    <figure class="shot" data-at="1.2"><div class="bar"><i></i><i></i><i></i></div><img src="capturas/01.jpg" alt="Hoy: tu calendario de la semana"><figcaption>Hoy: tu calendario de la semana</figcaption></figure>
+    <figure class="shot" data-at="1.9"><div class="bar"><i></i><i></i><i></i></div><img src="capturas/02.jpg" alt="Objetivos: ciclo y meta"><figcaption>Objetivos: ciclo y meta</figcaption></figure>
+    <figure class="shot" data-at="2.6"><div class="bar"><i></i><i></i><i></i></div><img src="capturas/03.jpg" alt="Plan de alimentación semanal"><figcaption>Plan de alimentación semanal</figcaption></figure>
+    <figure class="shot" data-at="3.3"><div class="bar"><i></i><i></i><i></i></div><img src="capturas/04.jpg" alt="Recetario"><figcaption>Recetario</figcaption></figure>
+    <figure class="shot" data-at="4.0"><div class="bar"><i></i><i></i><i></i></div><img src="capturas/05.jpg" alt="Lista de compras"><figcaption>Lista de compras</figcaption></figure>
+    <figure class="shot" data-at="4.7"><div class="bar"><i></i><i></i><i></i></div><img src="capturas/06.jpg" alt="Medidas y progreso"><figcaption>Medidas y progreso</figcaption></figure>
+  </div>
+</section>
+
 <!-- 5 · Personajes 54–66 -->
-<section class="scene" data-s="54" data-e="66">
+<section class="scene" data-s="60" data-e="70">
   <div style="display:flex;gap:90px;align-items:center">
     <div style="flex:1.1">
       <div class="kicker" data-at="0.2">Hábitos que enganchan</div>
@@ -138,13 +158,13 @@ body.render #play{display:none}
     </div>
     <div style="flex:.9">
       <div class="chars">
-        <div class="c" data-at="1.2" data-fx="pop"><svg width="260" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><clipPath id="av1qazj"><path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z"/></clipPath></defs><g transform="translate(60,74) scale(.92)">
+        <div class="c" data-at="1.2" data-fx="pop"><svg width="260" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><clipPath id="av16l4b"><path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z"/></clipPath></defs><g transform="translate(60,74) scale(.92)">
       <path d="M-11,48 L-13,62" stroke="#251101" stroke-width="4" stroke-linecap="round"/><ellipse cx="-15.5" cy="64" rx="7" ry="3.8" fill="#104F55" stroke="#251101" stroke-width="1.8"/><path d="M11,48 L13,62" stroke="#251101" stroke-width="4" stroke-linecap="round"/><ellipse cx="15.5" cy="64" rx="7" ry="3.8" fill="#104F55" stroke="#251101" stroke-width="1.8"/><path d="M-33,14 Q-42,20 -45,30" fill="none" stroke="#104F55" stroke-width="5.5" stroke-linecap="round"/><path d="M-33,14 Q-37,16.5 -39.5,20" fill="none" stroke="#104F55" stroke-width="7.5" stroke-linecap="round"/><circle cx="-45.5" cy="31" r="4.4" fill="#104F55" stroke="#251101" stroke-width="1.6"/><path d="M33,14 Q42,20 45,30" fill="none" stroke="#104F55" stroke-width="5.5" stroke-linecap="round"/><path d="M33,14 Q37,16.5 39.5,20" fill="none" stroke="#104F55" stroke-width="7.5" stroke-linecap="round"/><circle cx="45.5" cy="31" r="4.4" fill="#104F55" stroke="#251101" stroke-width="1.6"/>
       <path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z" fill="#104F55" stroke="#251101" stroke-width="3.2" stroke-linejoin="round"/>
       <path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z" transform="translate(0,5) scale(.8)" fill="#B2D0BC"/>
       <path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z" transform="translate(0,7) scale(.69)" fill="#F4FDD9"/>
       <circle cx="0" cy="29" r="12.5" fill="#6B3E1F"/><ellipse cx="-4" cy="24" rx="4" ry="2.4" transform="rotate(-30 -4 24)" fill="#fff" opacity=".35"/>
-      <g clip-path="url(#av1qazj)"><path d="M-44,13 Q0,24 44,13 L44,60 L-44,60Z" fill="#104F55"/><text x="0" y="36" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#F4FDD9">fff</text></g>
+      <g clip-path="url(#av16l4b)"><path d="M-44,13 Q0,24 44,13 L44,60 L-44,60Z" fill="#104F55"/><text x="0" y="36" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#F4FDD9">fff</text></g>
       <g transform="translate(0,-2) scale(1.18)"><ellipse cx="-14" cy="4" rx="3.6" ry="2.3" fill="#F08A8A" opacity=".6"/><ellipse cx="14" cy="4" rx="3.6" ry="2.3" fill="#F08A8A" opacity=".6"/>
       <circle cx="-8" cy="-3" r="3.3" fill="#251101"/><circle cx="-6.9" cy="-4.2" r="1.1" fill="#fff"/><circle cx="8" cy="-3" r="3.3" fill="#251101"/><circle cx="9.1" cy="-4.2" r="1.1" fill="#fff"/><path d="M-4.5,4 Q0,8.5 4.5,4" fill="none" stroke="#251101" stroke-width="2.2" stroke-linecap="round"/></g>
     </g></svg><div style="font-weight:800;font-size:30px;margin-top:14px">Aguacatito</div></div>
@@ -166,7 +186,7 @@ body.render #play{display:none}
 </section>
 
 <!-- 6 · Objetivos 66–86 -->
-<section class="scene dark" data-s="66" data-e="86">
+<section class="scene dark" data-s="70" data-e="88">
   <div class="kicker" data-at="0.2">El corazón: Objetivos</div>
   <h2 data-at="0.6">Eliges <em>hacia dónde</em> vas. El agente propone el cómo.</h2>
   <div class="cycle">
@@ -188,7 +208,7 @@ body.render #play{display:none}
 </section>
 
 <!-- 7 · Por dentro 86–108 -->
-<section class="scene deep" data-s="86" data-e="108">
+<section class="scene deep" data-s="88" data-e="108">
   <div class="kicker" data-at="0.2">Cómo funciona por dentro</div>
   <h2 data-at="0.6" style="font-size:92px">Tu teléfono hace el trabajo. <em>Tus datos se quedan ahí.</em></h2>
   <div class="arch">
