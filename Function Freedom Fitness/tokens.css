@@ -64,8 +64,9 @@
   --radius-md: 16px; /* Botones, tarjetas pequeñas, el contenedor del logotipo a 64px (18px). */
   --radius-lg: 28px; /* Tarjetas principales, hojas inferiores y el widget Panorama. */
   --radius-pill: 999px; /* Chips de dieta, indicadores de página del Panorama, insignias. */
-  --font-display: Fraunces, "Iowan Old Style", Georgia, serif;
-  --font-sans: Manrope, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-logo-tagline: Manrope, "Segoe UI", sans-serif; /* Solo la línea FUNCTION · FREEDOM · FITNESS del logotipo. */
   --text-display: 400 48px/52px var(--font-display); /* Portadas, bienvenida y momentos de logro. Una vez por pantalla como mucho. */
   --text-title-1: 500 32px/38px var(--font-display); /* Título de cada menú (Recetario, Objetivos, Registros). */
   --text-title-2: 600 22px/28px var(--font-sans); /* Títulos de tarjeta y de sección. */

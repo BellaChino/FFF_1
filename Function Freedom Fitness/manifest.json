@@ -38,7 +38,7 @@
     {
       "name": "Logotipo",
       "group": "Marca",
-      "summary": "El símbolo \"F.\" con el nombre en Fraunces, en sus disposiciones horizontal, apilada y abreviada."
+      "summary": "El logotipo «FFF. elegante v2»: monograma de tres efes, aguacate sticker y tagline FUNCTION · FREEDOM · FITNESS, en versión completa, monograma y sobre Laguna."
     },
     {
       "name": "Panorama",
@@ -56,27 +56,27 @@
       "name": "Logos",
       "tile": "l",
       "order": [
-        "fff-mark-laguna.svg",
-        "fff-mark-alba.svg",
-        "fff-mark-tierra.svg",
-        "fff-symbol-laguna.svg"
+        "fff-logo-laguna.svg",
+        "fff-logo-alba.svg",
+        "fff-logo-tierra.svg",
+        "fff-monograma-laguna.svg",
+        "fff-aguacate.svg"
       ],
       "files": [
         {
-          "path": "assets/Logos/fff-mark-laguna.svg",
-          "id": "f6f3fd0d641ecfdf1b25d5a347088abf"
+          "path": "assets/Logos/fff-logo-laguna.svg"
         },
         {
-          "path": "assets/Logos/fff-mark-alba.svg",
-          "id": "d18b361319f4bafc8b062e245af58fc3"
+          "path": "assets/Logos/fff-logo-alba.svg"
         },
         {
-          "path": "assets/Logos/fff-mark-tierra.svg",
-          "id": "e4861e0a0b2c2f3846e5b816e49ed8a4"
+          "path": "assets/Logos/fff-logo-tierra.svg"
         },
         {
-          "path": "assets/Logos/fff-symbol-laguna.svg",
-          "id": "e767f49c6278d089bf98993373ba6af9"
+          "path": "assets/Logos/fff-monograma-laguna.svg"
+        },
+        {
+          "path": "assets/Logos/fff-aguacate.svg"
         }
       ]
     },
@@ -190,25 +190,25 @@
         "bytes": 309,
         "type": "image/svg+xml"
       },
-      "assets/Logos/fff-mark-alba.svg": {
+      "assets/Logos/anteriores/fff-mark-alba.svg": {
         "store": "blob",
         "id": "d18b361319f4bafc8b062e245af58fc3",
         "bytes": 390,
         "type": "image/svg+xml"
       },
-      "assets/Logos/fff-mark-laguna.svg": {
+      "assets/Logos/anteriores/fff-mark-laguna.svg": {
         "store": "blob",
         "id": "f6f3fd0d641ecfdf1b25d5a347088abf",
         "bytes": 390,
         "type": "image/svg+xml"
       },
-      "assets/Logos/fff-mark-tierra.svg": {
+      "assets/Logos/anteriores/fff-mark-tierra.svg": {
         "store": "blob",
         "id": "e4861e0a0b2c2f3846e5b816e49ed8a4",
         "bytes": 390,
         "type": "image/svg+xml"
       },
-      "assets/Logos/fff-symbol-laguna.svg": {
+      "assets/Logos/anteriores/fff-symbol-laguna.svg": {
         "store": "blob",
         "id": "e767f49c6278d089bf98993373ba6af9",
         "bytes": 332,

@@ -1,5 +1,5 @@
 # Logotipo
 
-El símbolo "F." con el nombre en Fraunces, en sus disposiciones horizontal, apilada y abreviada.
+El logotipo «FFF. elegante v2»: monograma de tres efes, aguacate sticker y la tagline FUNCTION · FREEDOM · FITNESS en Manrope.
 
-Componlo siempre en vivo (SVG del símbolo + texto en Fraunces 500) para que el nombre use la fuente real. El consumidor elige la disposición según el ancho disponible: horizontal desde 120px, apilada en pantallas de bienvenida, "FFF" por debajo de 120px. Respeta un área de protección de dos veces la altura del punto. Sobre `surface-deep` usa la versión Alba del símbolo.
+Úsalo con los símbolos `#lockup`, `#monogram` y `#avocado` del bloque de marca de la app (o los SVG de `assets/Logos`). Disposiciones: **completo** (con tagline) desde 150px de ancho; **monograma** (sin tagline) por debajo; **aguacate** solo para insignias. Sobre `surface-deep` (Laguna) usa la versión Alba.

@@ -109,7 +109,7 @@ Set text in one of the styles below: write its values from the Styles and Famili
 
 ```css
 /* any surface: a style’s values from the Styles and Families tables */
-font: 400 48px/52px Fraunces, "Iowan Old Style", Georgia, serif; letter-spacing: -0.02em;
+font: 400 48px/52px "Cormorant Garamond", Georgia, serif; letter-spacing: -0.02em;
 /* a web page, not a slide: the style’s optical size */
 font-variation-settings: 'opsz' 72;
 /* a page that links or inlines tokens.css: prefer the variables, so that a change to tokens.css reaches the page */
@@ -134,8 +134,8 @@ font-family: var(--font-display);   /* the family alone */
 
 | family | CSS variable | stack |
 | --- | --- | --- |
-| `display` | `--font-display` | `Fraunces, "Iowan Old Style", Georgia, serif` |
-| `sans` | `--font-sans` | `Manrope, "Segoe UI", system-ui, sans-serif` |
+| `display` | `--font-display` | `"Cormorant Garamond", Georgia, serif` |
+| `sans` | `--font-sans` | `"Plus Jakarta Sans", -apple-system, "Segoe UI", system-ui, sans-serif` |
 
 ## Spacing
 

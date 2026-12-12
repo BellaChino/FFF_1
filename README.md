@@ -18,3 +18,16 @@ Resumen visual/Atajo/Preferencias -> Elemento gráfico Always On Screen que mues
 HEX COLOR CODES para el proyecto 
 Usar solo esos, cuando se requieran otros, hacerlo con otros pero pedir confirmación de aprobación (solo para mantener o eliminar el cambio, no para aprobar su realización)
 251101 104F55 81A3B3 B2D0BC F4FDD9
+
+## Estado actual · app v1.6 (12-dic-2026)
+
+- **Demo:** ver `Entregables/demo_app`. **Video de 2 min y todos los entregables:** carpeta [`Entregables/`](Entregables/).
+- **Logo vigente:** «FFF. elegante v2», con el monograma de tres efes, el aguacate sticker y FUNCTION · FREEDOM · FITNESS. Está en `Function Freedom Fitness/assets/Logos/`.
+- **Navegación:** Hoy · Entrenar · Nutrición · Objetivos · Progreso · Perfil.
+  - **Hoy** cumple el papel del «Resumen visual» siempre visible.
+  - **Nutrición** reúne el Recetario, el plan semanal, la lista de compras y las recetas virales rehechas.
+  - **Objetivos** funciona por ciclos (definición, volumen, mantenimiento, reacondicionamiento): propone metas diarias, explica de dónde salen y pide confirmación.
+  - **Registros** y **Progreso** guardan las medidas y grafican la métrica principal.
+- **Además:** perfil de salud con antecedentes clínicos, conexiones (calendario, Apple Salud o Health Connect, y la lista a Alexa, Keep, Todoist o WhatsApp), grupos de amigos, respaldo científico con fuentes y los personajes Aguacatito (ávatar) y Huesito (guía).
+- **Cómo funciona por dentro:** es una PWA que funciona sin conexión y guarda los datos en el teléfono. Los números salen de reglas versionadas, no de la IA. El servidor solo recibe alias y puntos para los grupos.
+- **Pendiente de la lista original:** «Improvisación» (receta a partir de una foto de tus ingredientes) y exportar la lista de compras a PDF.

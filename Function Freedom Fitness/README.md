@@ -2,6 +2,8 @@
 
 **Orden que te da libertad.**
 
+*Muévete con propósito. Come con intención. Vive con libertad.* (bienvenida de la app)
+
 Function Freedom Fitness (FFF) es una app de bienestar para personas que entrenan y cuidan su alimentación. Convierte sus objetivos en un plan claro y amable (qué comer, cómo entrenar con el tiempo que realmente tienen y cuánto han avanzado) para que la constancia deje de depender de la fuerza de voluntad.
 
 Este sistema es la identidad completa de la marca: esencia, voz, logotipo, color, tipografía, iconografía, forma y los componentes clave de la app. Las secciones siguientes amplían cada punto; esta página es el resumen que hay que leer primero.
@@ -45,9 +47,10 @@ Este sistema es la identidad completa de la marca: esencia, voz, logotipo, color
 
 | Elemento | Decisión |
 | --- | --- |
-| Logotipo | Símbolo **"F."**: una F de tres brazos que se acortan hacia abajo (las tres F del nombre) y un punto Salvia, el siguiente paso. Contenedor redondeado Laguna. |
+| Logotipo | **«FFF.» elegante v2**: monograma de tres efes (una por palabra del nombre) con un aguacate sticker como punto final, y la tagline FUNCTION · FREEDOM · FITNESS. |
 | Paleta | Tierra `#251101` · Laguna `#104F55` · Bruma `#81A3B3` · Salvia `#B2D0BC` · Alba `#F4FDD9`. |
-| Tipografía | **Fraunces** (serif suave) para titulares y logotipo; **Manrope** (sans geométrica y amable) para toda la interfaz y las cifras. |
+| Tipografía | **Cormorant Garamond** para titulares; **Plus Jakarta Sans** para la interfaz y las cifras. El logotipo usa Bodoni Moda (a trazos) y Manrope en la tagline. |
+| Personajes | **Aguacatito**, el ávatar de cada persona, que se viste con los puntos que gana, y **Huesito**, el hueso con brote que guía con preguntas. |
 | Forma | Esquinas generosas (`radius-lg` 28px), mucho aire (`space-6` / `space-8`), sin bordes pesados. |
 | Iconos | Línea de 1.75px, terminaciones redondas, retícula de 24px. |
 | Movimiento | Lento y suave: 240–320 ms, curva `cubic-bezier(.2,.7,.2,1)`. Nada rebota. |
@@ -60,8 +63,8 @@ Este sistema es la identidad completa de la marca: esencia, voz, logotipo, color
 - **Temas:** "Claro · Alba" es el principal; "Oscuro · Tierra" invierte la paleta sin añadir colores. El primer tema es el valor por defecto.
 - **Texto:** `ink` sobre `surface` y `surface-tint`; `on-deep` sobre `surface-deep`; `on-accent` sobre `accent`. Bruma nunca es color de texto sobre Alba.
 - **Una acción principal por vista** (botón `accent`). El resto, botones secundarios (`accent-soft`) o de texto.
-- **Tipografía:** Fraunces solo en `display` y `title-1`. Todo lo demás es Manrope. Las cifras usan `font-variant-numeric: tabular-nums`.
-- **Fuentes:** ambas son de Google Fonts (licencia SIL Open Font). Cárgalas con `https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..800&display=swap`.
+- **Tipografía:** Cormorant Garamond solo en `display` y `title-1`. Todo lo demás es Plus Jakarta Sans. Las cifras usan `font-variant-numeric: tabular-nums`.
+- **Fuentes:** todas son de Google Fonts (licencia SIL Open Font); la app las incluye en el propio paquete para funcionar sin conexión. Para prototipos, cárgalas con `https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..600;1,500&family=Plus+Jakarta+Sans:wght@300..800&family=Manrope:wght@500..800&display=swap`.
 - **Iconos y logotipos:** en `assets/Icons` y `assets/Logos`, dibujados en Laguna. Para otro color, recolorea el SVG con un token, no con un hex nuevo.
 - **Foco:** 2px de hueco en `surface` + anillo de 2px en `focus`.
 
@@ -73,6 +76,8 @@ La regla del proyecto es usar solo los cinco colores de la paleta. Donde hizo fa
 
 | Token | Valor | Por qué |
 | --- | --- | --- |
+| Bruma oscura (app) | `#4F6F76` | La app v1.6 usa este tono como Bruma para que el texto secundario sea legible sobre Alba; la paleta aprobada dice `#81A3B3`. Decide cuál se queda. |
+| Acentos de personajes (app) | Coral `#E07A5F`, Oro `#E3B23C`, Hoja `#6BA368`, Rubor `#F08A8A` | Solo en Aguacatito, Huesito, sus prendas y celebraciones. |
 | `brand-arcilla` / `alert` | `#A8432F` (claro) · `#E08A73` (oscuro) | Ningún color de la paleta comunica "error" sin confundirse con éxito o con la marca. Se usa solo en validaciones y avisos, siempre con icono y texto. Si se elimina, los errores se resuelven con Tierra + icono. |
 
 Las transparencias de Tierra, Alba y Salvia (`line`, `data-fill`, `surface-tint` y `accent-soft` en oscuro, sombras) **no son colores nuevos**: son los mismos colores con opacidad.

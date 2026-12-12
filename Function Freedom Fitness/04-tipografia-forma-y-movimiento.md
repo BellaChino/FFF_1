@@ -2,20 +2,26 @@
 
 ## Tipografía
 
-**Fraunces** es una serif "suave": curvas orgánicas, contraste moderado y un eje óptico que la vuelve delicada en tamaños grandes. Aporta la elegancia y la calidez. **Manrope** es una sans geométrica de terminaciones abiertas, muy legible en pantallas pequeñas y con cifras limpias. Aporta el orden.
+Así está en la app v1.6:
+
+- **Cormorant Garamond** (serif clásica, con itálica) para titulares: aporta la elegancia y la calidez.
+- **Plus Jakarta Sans** (sans geométrica, muy legible en pantallas pequeñas y con cifras limpias) para toda la interfaz: aporta el orden.
+- **Bodoni Moda**, convertida a trazos, solo en el monograma del logotipo, y **Manrope 600** solo en su tagline FUNCTION · FREEDOM · FITNESS.
+
+Las cuatro tienen licencia SIL Open Font License 1.1.
 
 | Estilo | Familia | Tamaño / interlínea | Peso | Uso |
 | --- | --- | --- | --- | --- |
-| `display` | Fraunces | 48 / 52 | 400 | Bienvenida, logros |
-| `title-1` | Fraunces | 32 / 38 | 500 | Título de menú |
-| `title-2` | Manrope | 22 / 28 | 600 | Título de tarjeta |
-| `title-3` | Manrope | 17 / 24 | 600 | Subtítulo, nombre de objetivo |
-| `body` | Manrope | 16 / 24 | 400 | Lectura, pasos de receta |
-| `body-sm` | Manrope | 14 / 20 | 500 | Metadatos |
-| `label` | Manrope | 12 / 16 | 700, +8% | ETIQUETAS, ejes |
-| `metric` | Manrope | 44 / 48 | 300, tabular | La cifra protagonista |
+| `display` | Cormorant Garamond | 48 / 52 | 400 | Bienvenida, logros |
+| `title-1` | Cormorant Garamond | 32 / 38 | 500 | Título de menú |
+| `title-2` | Plus Jakarta Sans | 22 / 28 | 600 | Título de tarjeta |
+| `title-3` | Plus Jakarta Sans | 17 / 24 | 600 | Subtítulo, nombre de objetivo |
+| `body` | Plus Jakarta Sans | 16 / 24 | 400 | Lectura, pasos de receta |
+| `body-sm` | Plus Jakarta Sans | 14 / 20 | 500 | Metadatos |
+| `label` | Plus Jakarta Sans | 12 / 16 | 700, +8% | ETIQUETAS, ejes |
+| `metric` | Plus Jakarta Sans | 44 / 48 | 300, tabular | La cifra protagonista |
 
-Reglas: máximo dos tamaños de Fraunces por pantalla; líneas de lectura de 45–70 caracteres; nunca texto justificado.
+Reglas: máximo dos tamaños de Cormorant Garamond por pantalla; líneas de lectura de 45–70 caracteres; nunca texto justificado.
 
 ## Forma
 
