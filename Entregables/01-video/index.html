@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFF · Function Freedom Fitness en 2 minutos</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:400 600;src:url('fonts/cormorant-garamond.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;src:url('fonts/cormorant-garamond-italic.woff2') format('woff2')}
+@font-face{font-family:'Manrope';font-weight:400 800;src:url('fonts/manrope.woff2') format('woff2')}
+:root{--alba:#F4FDD9;--laguna:#104F55;--salvia:#B2D0BC;--tierra:#251101;--bruma:#4f6f76;--coral:#E07A5F;--gold:#E3B23C;--leaf:#6BA368}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b2a2d;overflow:hidden;font-family:Manrope,system-ui,sans-serif}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--alba);color:var(--tierra);transform-origin:center}
+.scene{position:absolute;inset:0;padding:110px 140px;opacity:0;display:flex;flex-direction:column;justify-content:center}
+.scene.dark{background:var(--laguna);color:var(--alba)}
+.scene.deep{background:var(--tierra);color:var(--alba)}
+[data-at]{opacity:0;will-change:transform,opacity}
+.kicker{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:26px;color:var(--coral);margin-bottom:26px}
+.dark .kicker,.deep .kicker{color:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:150px;line-height:.95;letter-spacing:-.01em}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:104px;line-height:1;letter-spacing:-.01em}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--coral)}
+.dark h2 em,.deep h2 em{color:var(--gold)}
+p.lead{font-size:40px;line-height:1.35;max-width:1300px;margin-top:34px;font-weight:500}
+.row{display:flex;gap:34px;margin-top:56px}
+.card{flex:1;background:#fff;border-radius:34px;padding:38px 36px;box-shadow:0 18px 40px rgba(16,79,85,.12)}
+.dark .card{background:rgba(244,253,217,.08);box-shadow:none;border:2px solid rgba(244,253,217,.18)}
+.deep .card{background:rgba(244,253,217,.06);box-shadow:none;border:2px solid rgba(244,253,217,.14)}
+.card .ico{font-size:58px;line-height:1}
+.card h3{font-size:36px;font-weight:800;margin:18px 0 10px}
+.card p{font-size:27px;line-height:1.35;opacity:.85}
+.pill{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;font-size:28px;background:var(--salvia);color:var(--laguna);margin:0 14px 14px 0}
+.dark .pill{background:rgba(244,253,217,.12);color:var(--alba)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
+#bar{position:absolute;left:0;bottom:0;height:8px;background:var(--coral);z-index:9}
+#brand{position:absolute;right:56px;top:44px;z-index:9;width:92px;height:92px;border-radius:22px;overflow:hidden;opacity:.95}
+#brand img{width:100%;height:100%;display:block}
+/* escena 1 */
+.logoBig{width:340px;height:340px;border-radius:70px;overflow:hidden;box-shadow:0 30px 70px rgba(16,79,85,.25)}
+.logoBig img{width:100%;height:100%}
+/* problema */
+.phone{width:520px;background:#fff;border-radius:46px;padding:44px;box-shadow:0 30px 70px rgba(37,17,1,.18);font-size:30px}
+.field{display:flex;justify-content:space-between;padding:22px 0;border-bottom:2px solid #eee;font-weight:700}
+.field b{color:var(--laguna);font-size:40px}
+.warn{margin-top:26px;background:#fde7e1;color:#9c3a22;border-radius:22px;padding:22px 26px;font-weight:700;font-size:28px}
+/* loop */
+.loop{position:relative;width:720px;height:720px}
+.loop .node{position:absolute;width:210px;margin-left:-105px;margin-top:-50px;text-align:center;font-weight:800;font-size:27px}
+.loop .node span{display:block;font-size:56px;margin-bottom:6px}
+.ringsvg{position:absolute;inset:0}
+/* arquitectura */
+.arch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:46px}
+.layer{border-radius:30px;padding:30px 32px;background:rgba(244,253,217,.07);border:2px solid rgba(244,253,217,.16)}
+.layer h4{font-size:30px;font-weight:800;margin-bottom:10px;color:var(--gold)}
+.layer p{font-size:25px;line-height:1.4;opacity:.9}
+.stat{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:120px;line-height:1;color:var(--gold)}
+.chars{display:flex;gap:70px;align-items:flex-end}
+.chars .c{text-align:center}
+.chars .c svg{display:block}
+.bubble{background:#fff;border-radius:30px;padding:26px 32px;font-size:30px;font-weight:600;box-shadow:0 14px 34px rgba(16,79,85,.14);max-width:620px;position:relative}
+.cycle{display:flex;gap:22px;margin-top:40px}
+.cycle div{flex:1;border-radius:26px;padding:26px;font-weight:800;font-size:30px;text-align:center;background:rgba(244,253,217,.1);border:2px solid rgba(244,253,217,.2)}
+.cycle div small{display:block;font-weight:500;font-size:22px;opacity:.8;margin-top:8px}
+.steps{display:flex;gap:20px;margin-top:40px;align-items:stretch}
+.steps .s{flex:1;background:var(--alba);color:var(--tierra);border-radius:26px;padding:26px 28px;font-size:27px;line-height:1.35}
+.steps .s b{display:block;font-size:32px;color:var(--laguna);margin-bottom:6px}
+.arrow{align-self:center;font-size:44px;color:var(--gold)}
+#play{position:fixed;inset:0;display:grid;place-items:center;background:rgba(11,42,45,.55);z-index:20;cursor:pointer;color:#F4FDD9;font:800 28px Manrope,sans-serif}
+#play div{background:#E07A5F;padding:26px 46px;border-radius:999px}
+body.render #play{display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- 1 · Intro 0–9 -->
+<section class="scene" data-s="0" data-e="9" style="align-items:center;text-align:center">
+  <div class="logoBig" data-at="0.3" data-fx="pop"><img src="fff-primary.svg" alt="FFF"></div>
+  <h1 data-at="1.4" style="margin-top:54px">Function Freedom <em>Fitness</em></h1>
+  <p class="lead" data-at="2.6" style="margin-left:auto;margin-right:auto">Entrenamiento funcional y nutrición simple,<br>con metas que tienen sentido.</p>
+</section>
+
+<!-- 2 · Problema 9–23 -->
+<section class="scene" data-s="9" data-e="23">
+  <div style="display:flex;gap:110px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker" data-at="0.2">El problema</div>
+      <h2 data-at="0.6">Casi todas las apps te piden <em>números</em> sin contexto.</h2>
+      <p class="lead" data-at="3">«¿Cuántas calorías al día? ¿Cuántos minutos?» Y aceptan lo que escribas, aunque sea un riesgo.</p>
+      <p class="lead" data-at="7" style="font-weight:800;color:var(--laguna)">Metas agresivas, sin horizonte y sin explicación → abandono.</p>
+    </div>
+    <div class="phone" data-at="1.4" data-fx="right">
+      <div style="font-weight:800;color:var(--bruma);font-size:24px;letter-spacing:.12em">META DIARIA</div>
+      <div class="field">Calorías <b>1 000</b></div>
+      <div class="field">Minutos activos <b>180</b></div>
+      <div class="warn" data-at="4.5" data-fx="pop">⚠ Aceptado sin ninguna advertencia</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Para quién 23–38 -->
+<section class="scene dark" data-s="23" data-e="38">
+  <div class="kicker" data-at="0.2">Para quién es</div>
+  <h2 data-at="0.6">Para personas adultas que quieren <em>moverse mejor</em> y comer simple.</h2>
+  <div class="row">
+    <div class="card" data-at="2.4"><div class="ico">🌱</div><h3>Quien empieza</h3><p>Sin saber de macros ni de rutinas: la app propone y explica.</p></div>
+    <div class="card" data-at="3.4"><div class="ico">🔁</div><h3>Quien vuelve</h3><p>Después de una pausa o lesión, con un ciclo de reacondicionamiento.</p></div>
+    <div class="card" data-at="4.4"><div class="ico">🏋️</div><h3>Quien ya entrena</h3><p>Definición, volumen o mantenimiento, con metas medibles.</p></div>
+    <div class="card" data-at="5.4"><div class="ico">👯</div><h3>Grupos de amigos</h3><p>Retos semanales y ánimos, sin compartir datos de salud.</p></div>
+  </div>
+  <p data-at="8" style="font-size:27px;margin-top:44px;opacity:.85">18+ · Embarazo, lactancia o trastornos alimentarios → se deriva a un profesional, no hay propuesta automática.</p>
+</section>
+
+<!-- 4 · Qué hace 38–54 -->
+<section class="scene" data-s="38" data-e="54">
+  <div class="kicker" data-at="0.2">Qué hace</div>
+  <h2 data-at="0.6">Un solo lugar para <em>tu día</em>.</h2>
+  <div class="row" style="flex-wrap:wrap;gap:26px">
+    <div class="card" style="flex:1 1 380px" data-at="1.8"><div class="ico">☀️</div><h3>Hoy</h3><p>Tu resumen: actividad, agua, comida y lo que falta.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="2.6"><div class="ico">💪</div><h3>Entrenar</h3><p>Rutinas funcionales según tu enfoque: Function, Freedom o Fitness.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="3.4"><div class="ico">🥑</div><h3>Recetario</h3><p>Recetas y virales de redes rehechas más nutritivas, sin perder lo rico.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="4.2"><div class="ico">🛒</div><h3>Compras</h3><p>Lista automática del plan semanal. Se envía a Alexa con un código.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="5.0"><div class="ico">📏</div><h3>Registros y Progreso</h3><p>Medidas con fecha y fuente; gráfica de tu métrica principal.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="5.8"><div class="ico">🎯</div><h3>Objetivos</h3><p>Ciclos con metas diarias propuestas y explicadas.</p></div>
+  </div>
+</section>
+
+<!-- 5 · Personajes 54–66 -->
+<section class="scene" data-s="54" data-e="66">
+  <div style="display:flex;gap:90px;align-items:center">
+    <div style="flex:1.1">
+      <div class="kicker" data-at="0.2">Hábitos que enganchan</div>
+      <h2 data-at="0.6">Conoce a <em>Aguacatito</em> y a <em>Huesito</em>.</h2>
+      <p class="lead" data-at="2.2">Aguacatito es tu ávatar: lo personalizas y desbloqueas ropa con los puntos que ganas al moverte.</p>
+      <p class="lead" data-at="4.6">Huesito es tu guía: te hace preguntas para conocerte. Un guion fijo, sin IA ni datos que salgan del teléfono.</p>
+    </div>
+    <div style="flex:.9">
+      <div class="chars">
+        <div class="c" data-at="1.2" data-fx="pop"><svg width="260" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><clipPath id="av1skk2"><path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z"/></clipPath></defs><g transform="translate(60,74) scale(.92)">
+      <path d="M-11,48 L-13,62" stroke="#251101" stroke-width="4" stroke-linecap="round"/><ellipse cx="-15.5" cy="64" rx="7" ry="3.8" fill="#104F55" stroke="#251101" stroke-width="1.8"/><path d="M11,48 L13,62" stroke="#251101" stroke-width="4" stroke-linecap="round"/><ellipse cx="15.5" cy="64" rx="7" ry="3.8" fill="#104F55" stroke="#251101" stroke-width="1.8"/><path d="M-33,14 Q-42,20 -45,30" fill="none" stroke="#104F55" stroke-width="5.5" stroke-linecap="round"/><path d="M-33,14 Q-37,16.5 -39.5,20" fill="none" stroke="#104F55" stroke-width="7.5" stroke-linecap="round"/><circle cx="-45.5" cy="31" r="4.4" fill="#104F55" stroke="#251101" stroke-width="1.6"/><path d="M33,14 Q42,20 45,30" fill="none" stroke="#104F55" stroke-width="5.5" stroke-linecap="round"/><path d="M33,14 Q37,16.5 39.5,20" fill="none" stroke="#104F55" stroke-width="7.5" stroke-linecap="round"/><circle cx="45.5" cy="31" r="4.4" fill="#104F55" stroke="#251101" stroke-width="1.6"/>
+      <path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z" fill="#104F55" stroke="#251101" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z" transform="translate(0,5) scale(.8)" fill="#B2D0BC"/>
+      <path d="M0,-50 C10,-50 16,-42 18,-30 C20,-18 22,-12 28,-2 C36,10 38,24 33,36 C27,48 14,52 0,52 C-14,52 -27,48 -33,36 C-38,24 -36,10 -28,-2 C-22,-12 -20,-18 -18,-30 C-16,-42 -10,-50 0,-50 Z" transform="translate(0,7) scale(.69)" fill="#F4FDD9"/>
+      <circle cx="0" cy="29" r="12.5" fill="#6B3E1F"/><ellipse cx="-4" cy="24" rx="4" ry="2.4" transform="rotate(-30 -4 24)" fill="#fff" opacity=".35"/>
+      <g clip-path="url(#av1skk2)"><path d="M-44,13 Q0,24 44,13 L44,60 L-44,60Z" fill="#104F55"/><text x="0" y="36" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#F4FDD9">fff</text></g>
+      <g transform="translate(0,-2) scale(1.18)"><ellipse cx="-14" cy="4" rx="3.6" ry="2.3" fill="#F08A8A" opacity=".6"/><ellipse cx="14" cy="4" rx="3.6" ry="2.3" fill="#F08A8A" opacity=".6"/>
+      <circle cx="-8" cy="-3" r="3.3" fill="#251101"/><circle cx="-6.9" cy="-4.2" r="1.1" fill="#fff"/><circle cx="8" cy="-3" r="3.3" fill="#251101"/><circle cx="9.1" cy="-4.2" r="1.1" fill="#fff"/><path d="M-4.5,4 Q0,8.5 4.5,4" fill="none" stroke="#251101" stroke-width="2.2" stroke-linecap="round"/></g>
+    </g></svg><div style="font-weight:800;font-size:30px;margin-top:14px">Aguacatito</div></div>
+        <div class="c" data-at="3.4" data-fx="pop"><svg width="200" viewBox="-40 -52 80 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,-28 Q-1,-38 2,-44" fill="none" stroke="#4E7A3A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,-42 C-8,-51 -19,-45 -18,-38 C-11,-37 -4,-38 2,-42Z" fill="#6BA368" stroke="#251101" stroke-width="1.6"/>
+      <path d="M2,-43 C11,-53 22,-48 20,-40 C13,-38 7,-40 2,-43Z" fill="#8CC084" stroke="#251101" stroke-width="1.6"/>
+      <ellipse cx="0" cy="4" rx="29" ry="31" fill="#8A5530" stroke="#251101" stroke-width="3"/>
+      <ellipse cx="-11" cy="-12" rx="8" ry="5" transform="rotate(-35 -11 -12)" fill="#fff" opacity=".28"/>
+      <path d="M18,10 Q22,22 12,30" fill="none" stroke="#6B3E1F" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M-13,-2 Q-9,-7 -5,-2 M5,-2 Q9,-7 13,-2" fill="none" stroke="#251101" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="-16" cy="6" rx="4.4" ry="2.6" fill="#F08A8A" opacity=".7"/><ellipse cx="16" cy="6" rx="4.4" ry="2.6" fill="#F08A8A" opacity=".7"/>
+      <path d="M-5,7 Q0,12 5,7" fill="none" stroke="#251101" stroke-width="2.4" stroke-linecap="round"/>
+    </svg><div style="font-weight:800;font-size:30px;margin-top:14px">Huesito</div></div>
+      </div>
+      <div class="bubble" data-at="6.4" style="margin-top:40px">«¡Hola! ¿Qué te gustaría lograr en las próximas semanas?»</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Objetivos 66–86 -->
+<section class="scene dark" data-s="66" data-e="86">
+  <div class="kicker" data-at="0.2">El corazón: Objetivos</div>
+  <h2 data-at="0.6">Eliges <em>hacia dónde</em> vas. El agente propone el cómo.</h2>
+  <div class="cycle">
+    <div data-at="2.2">Definición<small>bajar grasa</small></div>
+    <div data-at="2.6">Volumen<small>ganar músculo</small></div>
+    <div data-at="3.0">Mantenimiento<small>sostener</small></div>
+    <div data-at="3.4">Reacondicionamiento<small>volver con calma</small></div>
+  </div>
+  <div class="steps">
+    <div class="s" data-at="5.4"><b>1 · Lee</b>Tus medidas e historial en Registros.</div>
+    <div class="arrow" data-at="6.2">→</div>
+    <div class="s" data-at="6.6"><b>2 · Propone</b>Metas diarias orientativas: kcal, proteína, minutos, agua.</div>
+    <div class="arrow" data-at="7.4">→</div>
+    <div class="s" data-at="7.8"><b>3 · Explica</b>De dónde sale cada número y qué pasa si lo ajustas.</div>
+    <div class="arrow" data-at="8.6">→</div>
+    <div class="s" data-at="9.0"><b>4 · Tú confirmas</b>Nada se aplica sin tu sí. Todo queda auditado.</div>
+  </div>
+  <p data-at="12" style="font-size:30px;margin-top:40px;font-weight:700">Al aceptar, se regeneran el menú y la lista de compras: <span style="color:var(--gold)">objetivo → recetas → plan → compras → registro → ajuste.</span></p>
+</section>
+
+<!-- 7 · Por dentro 86–108 -->
+<section class="scene deep" data-s="86" data-e="108">
+  <div class="kicker" data-at="0.2">Cómo funciona por dentro</div>
+  <h2 data-at="0.6" style="font-size:92px">Tu teléfono hace el trabajo. <em>Tus datos se quedan ahí.</em></h2>
+  <div class="arch">
+    <div class="layer" data-at="2.4"><h4>📲 PWA client-first</h4><p>Se instala desde el navegador. Un Service Worker guarda la app: funciona <b>sin conexión</b>.</p></div>
+    <div class="layer" data-at="3.6"><h4>🧠 Core de dominio puro</h4><p><span class="mono">core.js</span> sin DOM ni red: el mismo código corre en el navegador y en Node para pruebas.</p></div>
+    <div class="layer" data-at="4.8"><h4>📐 Reglas, no adivinanzas</h4><p>Los números los calcula un motor de reglas versionado y revisable por profesionales. La IA solo redacta explicaciones.</p></div>
+    <div class="layer" data-at="6.6"><h4>💾 Datos locales</h4><p>Todo en el dispositivo (<span class="mono">fff-app-v1</span>). Exportas e importas tu copia en JSON cuando quieras.</p></div>
+    <div class="layer" data-at="7.8"><h4>👥 Servidor mínimo</h4><p>Solo para grupos: recibe alias y puntos de la semana. <b>Nunca</b> peso, medidas ni comidas.</p></div>
+    <div class="layer" data-at="9.0"><h4>🔊 Alexa</h4><p>Código de 6 dígitos, un solo uso, válido 10 min. Solo viaja la lista de compras.</p></div>
+  </div>
+  <div style="display:flex;gap:80px;margin-top:46px;align-items:flex-end">
+    <div data-at="12"><div class="stat" data-count="0" data-to="0">0</div><div style="font-size:24px;opacity:.8">datos de salud en el servidor</div></div>
+    <div data-at="13"><div class="stat">100%</div><div style="font-size:24px;opacity:.8">uso principal offline</div></div>
+    <div data-at="14"><div class="stat">E2E</div><div style="font-size:24px;opacity:.8">pruebas unitarias, Playwright y accesibilidad (axe)</div></div>
+  </div>
+</section>
+
+<!-- 8 · Cierre 108–120 -->
+<section class="scene dark" data-s="108" data-e="120.5" style="align-items:center;text-align:center">
+  <div class="logoBig" data-at="0.3" data-fx="pop" style="width:240px;height:240px;border-radius:52px"><img src="fff-inverted.svg" alt="FFF"></div>
+  <h2 data-at="1.4" style="margin-top:50px">Metas con criterio.<br><em>Hábitos que se sostienen.</em></h2>
+  <div data-at="3.4" style="margin-top:46px">
+    <span class="pill">Function</span><span class="pill">Freedom</span><span class="pill">Fitness</span>
+  </div>
+  <p class="lead" data-at="5" style="margin-left:auto;margin-right:auto;font-size:34px;opacity:.9">FFF · PWA v1.1 · Objetivos en MVP</p>
+</section>
+
+<div id="brand"><img src="fff-primary.svg" alt=""></div>
+<div id="bar"></div>
+</div></div>
+<div id="play"><div>▶ Reproducir (2:00)</div></div>
+
+<script>
+(function(){
+  const DUR = 120;
+  const stage = document.getElementById('stage');
+  const scenes = [...document.querySelectorAll('.scene')];
+  const bar = document.getElementById('bar');
+  const brand = document.getElementById('brand');
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  function fit(){
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+  function render(t){
+    bar.style.width = (Math.min(t, DUR) / DUR * 100) + '%';
+    let introOrOutro = false;
+    for (const sc of scenes){
+      const s = +sc.dataset.s, e = +sc.dataset.e;
+      let o = 0;
+      if (t >= s - 0.01 && t <= e){
+        o = Math.min(1, (t - s) / 0.6, (e - t) / 0.6);
+        if (s === 0) o = Math.min(1, (e - t) / 0.6);
+        if (s === 0 || s === 108) introOrOutro = true;
+      }
+      sc.style.opacity = Math.max(0, o);
+      sc.style.visibility = o > 0 ? 'visible' : 'hidden';
+      if (o <= 0) continue;
+      const lt = t - s;
+      sc.querySelectorAll('[data-at]').forEach(el => {
+        const p = ease((lt - +el.dataset.at) / 0.8);
+        el.style.opacity = p;
+        const fx = el.dataset.fx;
+        if (fx === 'pop') el.style.transform = 'scale(' + (0.82 + 0.18 * p) + ')';
+        else if (fx === 'right') el.style.transform = 'translateX(' + (60 * (1 - p)) + 'px)';
+        else el.style.transform = 'translateY(' + (34 * (1 - p)) + 'px)';
+      });
+      // flotación suave de personajes
+      sc.querySelectorAll('.chars .c svg').forEach((svg, i) => {
+        svg.style.transform = 'translateY(' + (Math.sin(t * 2 + i * 1.7) * 8) + 'px)';
+      });
+    }
+    brand.style.opacity = introOrOutro ? 0 : 0.95;
+  }
+  window.__render = render;
+  window.__DUR = DUR;
+  render(0);
+  if (new URLSearchParams(location.search).has('render')) { document.body.classList.add('render'); return; }
+  let t0 = null, playing = false;
+  function loop(now){
+    if (!playing) return;
+    const t = (now - t0) / 1000;
+    render(t);
+    if (t < DUR) requestAnimationFrame(loop); else { playing = false; document.getElementById('play').style.display = 'grid'; }
+  }
+  document.getElementById('play').addEventListener('click', () => {
+    document.getElementById('play').style.display = 'none';
+    playing = true; t0 = performance.now(); requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
