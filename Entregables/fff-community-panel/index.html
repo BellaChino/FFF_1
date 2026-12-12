@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FFF · Comunidad</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="/__deska/sdk.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app" aria-busy="true">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#104F55"/>
+          <rect x="15" y="26" width="7" height="22" rx="3.5" fill="#F4FDD9"/>
+          <rect x="28.5" y="15" width="7" height="33" rx="3.5" fill="#B2D0BC"/>
+          <rect x="42" y="21" width="7" height="27" rx="3.5" fill="#81A3B3"/>
+        </svg>
+        <div class="brand-text">
+          <h1>FFF <span>·</span> Comunidad</h1>
+          <p id="roomline" class="subtitle">Cargando…</p>
+        </div>
+      </div>
+      <div id="topactions" class="topactions"></div>
+    </header>
+
+    <div id="content" class="content">
+      <div id="poll" class="poll"></div>
+      <div id="posts"></div>
+    </div>
+
+    <section id="composer" class="card composer" hidden>
+      <textarea id="text" rows="2" maxlength="280" aria-label="Mensaje para el muro" placeholder="Comparte un logro pequeño o el reto que te trae hoy…"></textarea>
+      <div class="composer-row">
+        <span id="counter" class="counter">0/280</span>
+        <button id="send" class="primary" type="button">Publicar</button>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+      <span id="count" class="count"></span>
+    </footer>
+  </main>
+</body>
+</html>

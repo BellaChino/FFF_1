@@ -1,0 +1,496 @@
+/* The panel uses only Deska's theme tokens, so it follows dark, light and
+   every accent. The FFF mark is the one fixed brand element. */
+
+:root {
+  color-scheme: dark light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--deska-bg);
+  color: var(--deska-text);
+  font: 13px/1.45 var(--deska-font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--deska-focus);
+  outline-offset: 1px;
+}
+
+.app {
+  height: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 14px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Top bar ---------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 1px 2px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand h1 span {
+  color: var(--deska-text-secondary);
+  font-weight: 400;
+}
+
+.subtitle {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--deska-text-secondary);
+}
+
+.topactions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Layout ----------------------------------------------------------------- */
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.card {
+  background: var(--deska-surface);
+  border: 1px solid var(--deska-border);
+  border-radius: var(--deska-radius);
+}
+
+/* Poll ------------------------------------------------------------------- */
+
+.poll {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deska-text-secondary);
+}
+
+.poll h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--deska-border);
+  border-radius: var(--deska-radius-small);
+  background: transparent;
+  color: var(--deska-text);
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.option:hover {
+  background: color-mix(in srgb, var(--deska-text) 5%, transparent);
+}
+
+.option.is-selected {
+  border-color: var(--deska-accent);
+  background: color-mix(in srgb, var(--deska-accent) 11%, transparent);
+  font-weight: 600;
+}
+
+.option-label {
+  min-width: 0;
+}
+
+.count {
+  flex: none;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--deska-text) 8%, transparent);
+  color: var(--deska-text-secondary);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.poll-hint {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--deska-text-secondary);
+}
+
+/* Composer --------------------------------------------------------------- */
+
+.composer {
+  padding: 9px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 42px;
+  max-height: 96px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  resize: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.composer textarea::placeholder {
+  color: var(--deska-text-tertiary);
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.counter {
+  font-size: 10px;
+  color: var(--deska-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.primary,
+.ghost {
+  border: 0;
+  border-radius: var(--deska-radius-small);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.primary {
+  padding: 6px 12px;
+  background: var(--deska-accent);
+  color: var(--deska-on-accent);
+}
+
+.primary:hover {
+  filter: brightness(1.06);
+}
+
+.primary:active {
+  transform: scale(0.98);
+}
+
+.ghost {
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--deska-border);
+  color: var(--deska-text);
+}
+
+.ghost:hover {
+  background: color-mix(in srgb, var(--deska-text) 5%, transparent);
+}
+
+/* Posts ------------------------------------------------------------------ */
+
+#posts {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 2px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--deska-border) transparent;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 9px;
+  padding: 9px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--deska-border) 75%, transparent);
+}
+
+.post:last-child {
+  border-bottom: 0;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--deska-accent);
+  color: var(--deska-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  user-select: none;
+}
+
+.post-body {
+  min-width: 0;
+}
+
+.post-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.author {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.time {
+  font-size: 10.5px;
+  color: var(--deska-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-delete {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--deska-text-tertiary);
+  font-size: 14px;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.post-delete:hover {
+  color: var(--deska-danger);
+  background: color-mix(in srgb, var(--deska-danger) 8%, transparent);
+}
+
+.post-delete.is-armed {
+  color: var(--deska-danger);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.post-text {
+  margin: 2px 0 5px;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border: 1px solid var(--deska-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--deska-text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.reaction:hover {
+  color: var(--deska-text);
+  border-color: var(--deska-text-secondary);
+}
+
+.reaction.is-active {
+  border-color: var(--deska-accent);
+  background: color-mix(in srgb, var(--deska-accent) 12%, transparent);
+  color: var(--deska-text);
+}
+
+.reaction-count {
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty and loading ------------------------------------------------------ */
+
+.empty {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 24px 20px;
+  text-align: center;
+  border: 1px dashed var(--deska-border);
+  border-radius: var(--deska-radius);
+  background: color-mix(in srgb, var(--deska-surface) 55%, transparent);
+}
+
+.empty-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--deska-accent) 12%, transparent);
+  color: var(--deska-accent);
+  margin-bottom: 2px;
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.empty-text {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 12px;
+  color: var(--deska-text-secondary);
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+/* Status bar ------------------------------------------------------------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 16px;
+  padding: 0 2px;
+  font-size: 10.5px;
+  color: var(--deska-text-secondary);
+}
+
+.status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status[data-kind="ok"] {
+  color: var(--deska-success);
+}
+
+.status[data-kind="error"] {
+  color: var(--deska-danger);
+}
+
+.count {
+  flex: none;
+  color: var(--deska-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
