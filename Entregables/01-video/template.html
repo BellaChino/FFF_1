@@ -35,7 +35,7 @@ p.lead{font-size:40px;line-height:1.35;max-width:1300px;margin-top:34px;font-wei
 .dark .pill{background:rgba(244,253,217,.12);color:var(--alba)}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 #bar{position:absolute;left:0;bottom:0;height:8px;background:var(--coral);z-index:9}
-#brand{position:absolute;right:56px;top:44px;z-index:9;width:92px;height:92px;border-radius:22px;overflow:hidden;opacity:.95}
+#brand{position:absolute;right:56px;top:44px;z-index:9;width:92px;height:92px;border-radius:24px;overflow:hidden;opacity:.95;background:var(--laguna);padding:12px 16px}
 #brand img{width:100%;height:100%;display:block}
 /* escena 1 */
 .logoBig{width:340px;height:340px;border-radius:70px;overflow:hidden;box-shadow:0 30px 70px rgba(16,79,85,.25)}
@@ -77,9 +77,8 @@ body.render #play{display:none}
 
 <!-- 1 · Intro 0–9 -->
 <section class="scene" data-s="0" data-e="9" style="align-items:center;text-align:center">
-  <div class="logoBig" data-at="0.3" data-fx="pop"><img src="fff-primary.svg" alt="FFF"></div>
-  <h1 data-at="1.4" style="margin-top:54px">Function Freedom <em>Fitness</em></h1>
-  <p class="lead" data-at="2.6" style="margin-left:auto;margin-right:auto">Entrenamiento funcional y nutrición simple,<br>con metas que tienen sentido.</p>
+  <svg data-at="0.2" data-fx="pop" viewBox="-14 -14 390.7 248" style="width:820px;margin:0 auto;color:var(--laguna)" role="img" aria-label="FFF. Function Freedom Fitness"><use href="#lockup"/></svg>
+  <p class="lead" data-at="2.2" style="margin-left:auto;margin-right:auto">Entrenamiento funcional y nutrición simple,<br>con metas que tienen sentido.</p>
 </section>
 
 <!-- 2 · Problema 9–23 -->
@@ -117,14 +116,15 @@ body.render #play{display:none}
 <section class="scene" data-s="38" data-e="54">
   <div class="kicker" data-at="0.2">Qué hace</div>
   <h2 data-at="0.6">Un solo lugar para <em>tu día</em>.</h2>
-  <div class="row" style="flex-wrap:wrap;gap:26px">
-    <div class="card" style="flex:1 1 380px" data-at="1.8"><div class="ico">☀️</div><h3>Hoy</h3><p>Tu resumen: actividad, agua, comida y lo que falta.</p></div>
-    <div class="card" style="flex:1 1 380px" data-at="2.6"><div class="ico">💪</div><h3>Entrenar</h3><p>Rutinas funcionales según tu enfoque: Function, Freedom o Fitness.</p></div>
-    <div class="card" style="flex:1 1 380px" data-at="3.4"><div class="ico">🥑</div><h3>Recetario</h3><p>Recetas y virales de redes rehechas más nutritivas, sin perder lo rico.</p></div>
-    <div class="card" style="flex:1 1 380px" data-at="4.2"><div class="ico">🛒</div><h3>Compras</h3><p>Lista automática del plan semanal. Se envía a Alexa con un código.</p></div>
-    <div class="card" style="flex:1 1 380px" data-at="5.0"><div class="ico">📏</div><h3>Registros y Progreso</h3><p>Medidas con fecha y fuente; gráfica de tu métrica principal.</p></div>
-    <div class="card" style="flex:1 1 380px" data-at="5.8"><div class="ico">🎯</div><h3>Objetivos</h3><p>Ciclos con metas diarias propuestas y explicadas.</p></div>
+  <div class="row" style="flex-wrap:wrap;gap:24px;margin-top:44px">
+    <div class="card" style="flex:1 1 380px" data-at="1.6"><div class="ico">☀️</div><h3>Hoy</h3><p>Actividad, agua, comidas y pasos de un vistazo, con tu aguacatito.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="2.3"><div class="ico">💪</div><h3>Entrenar</h3><p>Rutinas funcionales en secuencia, según tu enfoque: Function, Freedom o Fitness.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="3.0"><div class="ico">🥑</div><h3>Recetario y plan</h3><p>Plan semanal, recetas y virales de redes rehechas más nutritivas, sin perder lo rico.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="3.7"><div class="ico">🎯</div><h3>Objetivos</h3><p>Ciclos con metas diarias propuestas, explicadas y con el impacto antes de confirmar.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="4.4"><div class="ico">🩺</div><h3>Perfil de salud</h3><p>Medidas y antecedentes clínicos para que las metas sean seguras para ti.</p></div>
+    <div class="card" style="flex:1 1 380px" data-at="5.1"><div class="ico">🔗</div><h3>Conexiones</h3><p>Calendario, Apple Salud y Health Connect. La lista de compras va a Alexa, Keep, Todoist o WhatsApp.</p></div>
   </div>
+  <p data-at="7" style="font-size:27px;margin-top:34px;font-weight:700;color:var(--laguna)">📚 Respaldo científico: cada cálculo y cada aviso citan su fuente (OMS, ACSM, ADA, ACOG, KDIGO, NICE).</p>
 </section>
 
 <!-- 5 · Personajes 54–66 -->
@@ -178,7 +178,7 @@ body.render #play{display:none}
     <div class="layer" data-at="4.8"><h4>📐 Reglas, no adivinanzas</h4><p>Los números los calcula un motor de reglas versionado y revisable por profesionales. La IA solo redacta explicaciones.</p></div>
     <div class="layer" data-at="6.6"><h4>💾 Datos locales</h4><p>Todo en el dispositivo (<span class="mono">fff-app-v1</span>). Exportas e importas tu copia en JSON cuando quieras.</p></div>
     <div class="layer" data-at="7.8"><h4>👥 Servidor mínimo</h4><p>Solo para grupos: recibe alias y puntos de la semana. <b>Nunca</b> peso, medidas ni comidas.</p></div>
-    <div class="layer" data-at="9.0"><h4>🔊 Alexa</h4><p>Código de 6 dígitos, un solo uso, válido 10 min. Solo viaja la lista de compras.</p></div>
+    <div class="layer" data-at="9.0"><h4>🔗 Conexiones con permiso</h4><p>Alexa con código de 6 dígitos que caduca en 10 min. Calendario y apps de salud solo si tú las conectas.</p></div>
   </div>
   <div style="display:flex;gap:80px;margin-top:46px;align-items:flex-end">
     <div data-at="12"><div class="stat" data-count="0" data-to="0">0</div><div style="font-size:24px;opacity:.8">datos de salud en el servidor</div></div>
@@ -189,15 +189,15 @@ body.render #play{display:none}
 
 <!-- 8 · Cierre 108–120 -->
 <section class="scene dark" data-s="108" data-e="120.5" style="align-items:center;text-align:center">
-  <div class="logoBig" data-at="0.3" data-fx="pop" style="width:240px;height:240px;border-radius:52px"><img src="fff-inverted.svg" alt="FFF"></div>
-  <h2 data-at="1.4" style="margin-top:50px">Metas con criterio.<br><em>Hábitos que se sostienen.</em></h2>
+  <svg data-at="0.3" data-fx="pop" viewBox="-14 -14 390.7 248" style="width:560px;margin:0 auto;color:var(--alba)" role="img" aria-label="FFF. Function Freedom Fitness"><use href="#lockup"/></svg>
+  <h2 data-at="1.4" style="margin-top:40px">Metas con criterio.<br><em>Hábitos que se sostienen.</em></h2>
   <div data-at="3.4" style="margin-top:46px">
     <span class="pill">Function</span><span class="pill">Freedom</span><span class="pill">Fitness</span>
   </div>
-  <p class="lead" data-at="5" style="margin-left:auto;margin-right:auto;font-size:34px;opacity:.9">FFF · PWA v1.1 · Objetivos en MVP</p>
+  <p class="lead" data-at="5" style="margin-left:auto;margin-right:auto;font-size:34px;opacity:.9">FFF. · App v1.6 · Objetivos en MVP</p>
 </section>
 
-<div id="brand"><img src="fff-primary.svg" alt=""></div>
+<div id="brand"><svg viewBox="384 108 108 128" style="width:100%;height:100%;color:var(--alba)"><use href="#avocado"/></svg></div>{{BRAND_DEFS}}
 <div id="bar"></div>
 </div></div>
 <div id="play"><div>▶ Reproducir (2:00)</div></div>
