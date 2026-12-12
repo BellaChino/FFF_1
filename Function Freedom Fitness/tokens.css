@@ -1,0 +1,135 @@
+/* Function Freedom Fitness — generated from tokens.json */
+:root, [data-theme="light"] {
+  --brand-tierra: #251101; /* Paleta base. Tierra: marrón casi negro, el color de la raíz y la constancia. Texto principal en tema claro y fondo en tema oscuro. */
+  --brand-laguna: #104f55; /* Paleta base. Laguna: verde azulado profundo, el color de la marca. Logotipo, acción principal, foco, datos principales. */
+  --brand-bruma: #81a3b3; /* Paleta base. Bruma: azul grisáceo sereno. Datos secundarios, ilustración y detalles decorativos. Nunca para texto sobre Alba (2.5:1). */
+  --brand-salvia: #b2d0bc; /* Paleta base. Salvia: verde suave y natural. Superficies destacadas, chips seleccionados, acento en tema oscuro. */
+  --brand-alba: #f4fdd9; /* Paleta base. Alba: crema luminoso con un toque verde. Fondo del tema claro y texto sobre Laguna o Tierra. */
+  --brand-arcilla: #a8432f; /* PENDIENTE DE APROBACIÓN (fuera de la paleta original). Arcilla: solo para errores y alertas. Claro #A8432F (5.7:1 sobre Alba), oscuro #E08A73 (6.9:1 sobre Tierra). */
+  --surface: var(--brand-alba); /* Fondo de pantalla. Todo el texto de marca se lee sobre él. */
+  --surface-raised: var(--brand-alba); /* Tarjetas y hojas. En claro se separan del fondo con line + shadow-soft; en oscuro con Laguna. */
+  --surface-tint: var(--brand-salvia); /* Zonas destacadas y suaves: chips activos, fila seleccionada, fondo del día de hoy. En oscuro es Salvia al 14%. */
+  --surface-deep: var(--brand-laguna); /* Bloques de máxima presencia: el widget Panorama, encabezados de resumen. Texto encima: on-deep. */
+  --ink: var(--brand-tierra); /* Texto principal. 17:1 sobre surface en ambos temas; 10.9:1 sobre surface-tint claro; 8.8:1 sobre Laguna en oscuro. */
+  --ink-muted: var(--brand-laguna); /* Texto secundario, etiquetas y metadatos. Claro: Laguna 8.8:1 sobre Alba, 5.6:1 sobre Salvia. Oscuro: Salvia 10.9:1 sobre Tierra, 5.6:1 sobre Laguna. */
+  --on-deep: var(--brand-alba); /* Texto e iconos sobre surface-deep (Laguna): 8.8:1. */
+  --on-deep-muted: var(--brand-salvia); /* Texto secundario sobre surface-deep (Laguna): 5.6:1. */
+  --accent: var(--brand-laguna); /* Acción principal (un botón primario por vista), enlaces, estados activos, anillo de foco. */
+  --on-accent: var(--brand-alba); /* Texto sobre accent. Claro 8.8:1, oscuro 10.9:1. */
+  --accent-soft: var(--brand-salvia); /* Fondo de botón secundario y chips. Su texto es ink-muted (claro) o ink (oscuro). */
+  --line: rgba(37, 17, 1, 0.12); /* Divisores y contornos de tarjeta (decorativos). Es Tierra / Alba con transparencia, no un color nuevo. */
+  --line-strong: var(--brand-laguna); /* Bordes de campos y controles que deben verse (3:1 mínimo). */
+  --focus: var(--brand-laguna); /* Anillo de foco de teclado: 2px de hueco en surface y 2px de anillo. */
+  --data-1: var(--brand-laguna); /* Serie principal de gráficas (el objetivo seleccionado). Línea 2.5px. */
+  --data-2: var(--brand-tierra); /* Serie de referencia: la meta. Línea discontinua 1.5px. */
+  --data-3: var(--brand-bruma); /* Tercera serie o promedio, siempre con etiqueta directa (en claro no llega a 3:1 por sí sola). */
+  --data-fill: rgba(178, 208, 188, 0.55); /* Área bajo la serie principal. Salvia con transparencia. */
+  --alert: var(--brand-arcilla); /* PENDIENTE DE APROBACIÓN. Errores de validación y avisos. Siempre con icono y texto, nunca solo color. */
+  --shadow-soft: 0 1px 2px rgba(37, 17, 1, 0.06), 0 8px 24px rgba(37, 17, 1, 0.06); /* Tarjetas sobre Alba. En oscuro no hay sombra: la profundidad la da Laguna. */
+  --shadow-float: 0 12px 32px rgba(16, 79, 85, 0.18); /* Solo para el widget Panorama siempre visible y hojas que flotan. */
+}
+[data-theme="dark"] {
+  --brand-arcilla: #e08a73;
+  --surface: var(--brand-tierra);
+  --surface-raised: var(--brand-laguna);
+  --surface-tint: rgba(178, 208, 188, 0.14);
+  --surface-deep: var(--brand-laguna);
+  --ink: var(--brand-alba);
+  --ink-muted: var(--brand-salvia);
+  --on-deep: var(--brand-alba);
+  --on-deep-muted: var(--brand-salvia);
+  --accent: var(--brand-salvia);
+  --on-accent: var(--brand-tierra);
+  --accent-soft: rgba(178, 208, 188, 0.20);
+  --line: rgba(244, 253, 217, 0.14);
+  --line-strong: var(--brand-salvia);
+  --focus: var(--brand-salvia);
+  --data-1: var(--brand-salvia);
+  --data-2: var(--brand-alba);
+  --data-3: var(--brand-bruma);
+  --data-fill: rgba(178, 208, 188, 0.18);
+  --alert: var(--brand-arcilla);
+  --shadow-soft: none;
+  --shadow-float: none;
+}
+:root {
+  --space-1: 4px; /* Entre icono y texto pegados; ajustes finos. */
+  --space-2: 8px; /* Entre chips; dentro de etiquetas. */
+  --space-3: 12px; /* Entre líneas de una lista; padding de chip. */
+  --space-4: 16px; /* Padding interno de tarjeta en móvil; márgenes laterales de pantalla. */
+  --space-6: 24px; /* Padding de tarjeta grande y del widget Panorama; separación entre tarjetas. */
+  --space-8: 32px; /* Entre secciones de una pantalla. */
+  --space-12: 48px; /* Aire generoso: cabeceras, estados vacíos, portadas. */
+  --radius-sm: 10px; /* Campos de texto, celdas del calendario. */
+  --radius-md: 16px; /* Botones, tarjetas pequeñas, el contenedor del logotipo a 64px (18px). */
+  --radius-lg: 28px; /* Tarjetas principales, hojas inferiores y el widget Panorama. */
+  --radius-pill: 999px; /* Chips de dieta, indicadores de página del Panorama, insignias. */
+  --font-display: Fraunces, "Iowan Old Style", Georgia, serif;
+  --font-sans: Manrope, "Segoe UI", system-ui, sans-serif;
+  --text-display: 400 48px/52px var(--font-display); /* Portadas, bienvenida y momentos de logro. Una vez por pantalla como mucho. */
+  --text-title-1: 500 32px/38px var(--font-display); /* Título de cada menú (Recetario, Objetivos, Registros). */
+  --text-title-2: 600 22px/28px var(--font-sans); /* Títulos de tarjeta y de sección. */
+  --text-title-3: 600 17px/24px var(--font-sans); /* Subtítulos, nombres de objetivo y de ejercicio. */
+  --text-body: 400 16px/24px var(--font-sans); /* Texto de lectura, pasos de receta. */
+  --text-body-sm: 500 14px/20px var(--font-sans); /* Metadatos, ayudas de campo, listas densas. */
+  --text-label: 700 12px/16px var(--font-sans); /* Etiquetas en mayúsculas, ejes de gráfica, encabezados de grupo. */
+  --text-metric: 300 44px/48px var(--font-sans); /* La cifra protagonista de un objetivo o registro. Usa cifras tabulares. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+}
+.title-1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 36;
+}
+.title-2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.title-3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.metric {
+  font-family: var(--font-sans);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}

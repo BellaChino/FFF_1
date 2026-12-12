@@ -1,0 +1,97 @@
+<!-- @dsCard group="Panorama" height=320 subtitle="Desliza: calendario, progreso, lista de compras" -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panorama</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..800&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--surface, #F4FDD9); color: var(--ink, #251101); font-family: var(--font-sans, Manrope, sans-serif); padding: var(--space-6, 24px); box-sizing: border-box; }
+  .pano { width: 372px; max-width: 100%; background: var(--surface-deep, #104F55); color: var(--on-deep, #F4FDD9); border-radius: var(--radius-lg, 28px); box-shadow: var(--shadow-float, 0 12px 32px rgba(16,79,85,.18)); overflow: hidden; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .page { flex: 0 0 100%; scroll-snap-align: start; padding: var(--space-6, 24px) var(--space-6, 24px) var(--space-4, 16px); box-sizing: border-box; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-4, 16px); }
+  .label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-deep-muted, #B2D0BC); }
+  .ttl { font-family: var(--font-display, Fraunces, serif); font-size: 22px; line-height: 28px; font-weight: 500; font-variation-settings: 'opsz' 36; margin: 2px 0 0; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .d { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 10px; border-radius: var(--radius-sm, 10px); }
+  .d .l { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--on-deep-muted, #B2D0BC); }
+  .d .n { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .d .a { font-size: 10px; font-weight: 600; line-height: 12px; text-align: center; min-height: 24px; color: var(--on-deep, #F4FDD9); opacity: .85; }
+  .d .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-salvia, #B2D0BC); }
+  .d .dot.off { background: transparent; }
+  .d.today { background: var(--brand-salvia, #B2D0BC); color: var(--brand-tierra, #251101); }
+  .d.today .l, .d.today .a { color: var(--brand-tierra, #251101); opacity: 1; }
+  .d.today .dot { background: var(--brand-laguna, #104F55); }
+  .next { display: flex; align-items: center; gap: 10px; margin-top: var(--space-3, 12px); padding-top: var(--space-3, 12px); border-top: 1px solid rgba(244, 253, 217, .14); font-size: 14px; font-weight: 600; }
+  .next .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--on-deep-muted, #B2D0BC); }
+  .big { font-size: 44px; line-height: 48px; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 16px; font-weight: 500; letter-spacing: 0; margin-left: 4px; color: var(--on-deep-muted, #B2D0BC); }
+  .spark { display: block; width: 100%; height: 72px; margin-top: 8px; }
+  .spark .ln { fill: none; stroke: var(--brand-salvia, #B2D0BC); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .spark .ar { fill: rgba(178, 208, 188, .18); }
+  .spark .gl { stroke: var(--brand-alba, #F4FDD9); stroke-opacity: .5; stroke-dasharray: 4 5; stroke-width: 1.5; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(244, 253, 217, .14); font-size: 15px; font-weight: 500; }
+  li:last-child { border-bottom: 0; }
+  li i { flex: none; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--brand-salvia, #B2D0BC); box-sizing: border-box; }
+  li.ok { color: var(--on-deep-muted, #B2D0BC); text-decoration: line-through; }
+  li.ok i { background: var(--brand-salvia, #B2D0BC); }
+  li em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--on-deep-muted, #B2D0BC); }
+  .dots { display: flex; justify-content: center; gap: 6px; padding: 0 0 var(--space-4, 16px); }
+  .dots button { all: unset; cursor: pointer; width: 8px; height: 8px; border-radius: 999px; background: rgba(244, 253, 217, .4); transition: width 320ms cubic-bezier(.2,.7,.2,1), background 320ms cubic-bezier(.2,.7,.2,1); }
+  .dots button.on { width: 24px; background: var(--brand-salvia, #B2D0BC); }
+  .dots button:focus-visible { box-shadow: 0 0 0 2px var(--surface-deep, #104F55), 0 0 0 4px var(--brand-salvia, #B2D0BC); }
+</style>
+</head>
+<body>
+<div class="pano">
+  <div class="track" id="t">
+    <section class="page" aria-label="Calendario">
+      <div class="top"><div><div class="label">Esta semana</div><p class="ttl">7 – 13 dic</p></div><div class="label">4 de 5</div></div>
+      <div class="week">
+        <div class="d"><span class="l">L</span><span class="n">7</span><span class="a">Pecho</span><span class="dot"></span></div>
+        <div class="d"><span class="l">M</span><span class="n">8</span><span class="a">Cardio</span><span class="dot"></span></div>
+        <div class="d"><span class="l">M</span><span class="n">9</span><span class="a">Pierna</span><span class="dot"></span></div>
+        <div class="d"><span class="l">J</span><span class="n">10</span><span class="a">Descanso</span><span class="dot off"></span></div>
+        <div class="d"><span class="l">V</span><span class="n">11</span><span class="a">Espalda</span><span class="dot"></span></div>
+        <div class="d today"><span class="l">S</span><span class="n">12</span><span class="a">Trote 5 km</span><span class="dot"></span></div>
+        <div class="d"><span class="l">D</span><span class="n">13</span><span class="a">Descanso</span><span class="dot off"></span></div>
+      </div>
+      <div class="next"><span class="label">Hoy</span><span>Trote 5 km · 7:00</span><span class="sep"></span><span>Bowl de quinoa</span></div>
+    </section>
+    <section class="page" aria-label="Progreso">
+      <div class="top"><div><div class="label">Objetivo</div><p class="ttl">Peso deseado</p></div><div class="label">Meta 65</div></div>
+      <div class="big">68.4<small>kg</small></div>
+      <svg class="spark" viewBox="0 0 320 72" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ar" d="M0 8 L46 14 L91 17 L137 28 L183 34 L229 38 L274 46 L320 52 L320 72 L0 72 Z"/>
+        <line class="gl" x1="0" x2="320" y1="66" y2="66"/>
+        <path class="ln" d="M0 8 L46 14 L91 17 L137 28 L183 34 L229 38 L274 46 L320 52"/>
+      </svg>
+    </section>
+    <section class="page" aria-label="Lista de compras">
+      <div class="top"><div><div class="label">Lista de compras</div><p class="ttl">Semana 50</p></div><div class="label">12 / 34</div></div>
+      <ul>
+        <li class="ok"><i></i>Espinaca baby<em>300 g</em></li>
+        <li><i></i>Garbanzo cocido<em>2 latas</em></li>
+        <li><i></i>Quinoa<em>500 g</em></li>
+        <li><i></i>Yogur griego natural<em>1 kg</em></li>
+      </ul>
+    </section>
+  </div>
+  <div class="dots" id="d"><button class="on" aria-label="Calendario"></button><button aria-label="Progreso"></button><button aria-label="Lista de compras"></button></div>
+</div>
+<script>
+  (function () {
+    var t = document.getElementById('t'), dots = document.querySelectorAll('#d button');
+    dots.forEach(function (b, i) { b.addEventListener('click', function () { t.scrollTo({ left: i * t.clientWidth }); }); });
+    t.addEventListener('scroll', function () {
+      var i = Math.round(t.scrollLeft / t.clientWidth);
+      dots.forEach(function (b, j) { b.classList.toggle('on', i === j); });
+    });
+  })();
+</script>
+</body>
+</html>

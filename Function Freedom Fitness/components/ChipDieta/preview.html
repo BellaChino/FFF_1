@@ -1,0 +1,36 @@
+<!-- @dsCard group="Recetario" height=110 subtitle="Preferencias alimenticias" -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chip de dieta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--surface, #F4FDD9); color: var(--ink, #251101); font-family: var(--font-sans, Manrope, sans-serif); }
+  .row { display: flex; gap: var(--space-2, 8px); padding: var(--space-6, 24px); flex-wrap: wrap; }
+  .chip { font: inherit; font-size: 14px; font-weight: 600; height: 40px; padding: 0 var(--space-4, 16px); border-radius: var(--radius-pill, 999px); border: 1.5px solid var(--line-strong, #104F55); background: transparent; color: var(--ink, #251101); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background 240ms cubic-bezier(.2,.7,.2,1); }
+  .chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chip[aria-pressed="true"] { background: var(--surface-tint, #B2D0BC); border-color: var(--surface-tint, #B2D0BC); }
+  .chip[aria-pressed="false"] svg.check { display: none; }
+  .chip.ghost { border-style: dashed; color: var(--ink-muted, #104F55); }
+  .chip:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface, #F4FDD9), 0 0 0 4px var(--focus, #104F55); }
+</style>
+</head>
+<body>
+<div class="row" id="r">
+  <button class="chip" aria-pressed="true"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vegetariana</button>
+  <button class="chip" aria-pressed="false"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vegana</button>
+  <button class="chip" aria-pressed="true"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alta en proteína</button>
+  <button class="chip" aria-pressed="false"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keto</button>
+  <button class="chip" aria-pressed="false"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin gluten</button>
+  <button class="chip ghost"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Personalizar</button>
+</div>
+<script>
+  document.getElementById('r').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b || b.classList.contains('ghost')) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+{
+  "manifestVersion": 3,
+  "name": "Function Freedom Fitness",
+  "namespace": "FFF",
+  "files": [
+    "01-voz-y-tono.md",
+    "02-logotipo.md",
+    "03-color.md",
+    "04-tipografia-forma-y-movimiento.md",
+    "05-producto-y-navegacion.md",
+    "assets/Icons/README.md",
+    "assets/Logos/README.md",
+    "components/Boton/README.md",
+    "components/CampoRegistro/README.md",
+    "components/ChipDieta/README.md",
+    "components/Logotipo/README.md",
+    "components/Panorama/README.md",
+    "components/TarjetaObjetivo/README.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Boton",
+      "group": "Acciones",
+      "summary": "Acciones de la app en tres niveles: primario, secundario y de texto."
+    },
+    {
+      "name": "CampoRegistro",
+      "group": "Registros",
+      "summary": "Captura manual en Registros: ejercicios con series, repeticiones y carga; actividades hechas o no hechas; y calorías."
+    },
+    {
+      "name": "ChipDieta",
+      "group": "Recetario",
+      "summary": "Selección de preferencias alimenticias en el Recetario: keto, vegana, vegetariana y personalizadas."
+    },
+    {
+      "name": "Logotipo",
+      "group": "Marca",
+      "summary": "El símbolo \"F.\" con el nombre en Fraunces, en sus disposiciones horizontal, apilada y abreviada."
+    },
+    {
+      "name": "Panorama",
+      "group": "Panorama",
+      "summary": "El widget siempre visible y deslizable: por defecto, el calendario de la semana; el usuario puede añadir vistas de progreso, lista de compras o calorías."
+    },
+    {
+      "name": "TarjetaObjetivo",
+      "group": "Objetivos",
+      "summary": "La gráfica única del menú Objetivos: el objetivo seleccionado, su cifra actual, la meta y el botón \"Actualizar progreso\"."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "fff-mark-laguna.svg",
+        "fff-mark-alba.svg",
+        "fff-mark-tierra.svg",
+        "fff-symbol-laguna.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/fff-mark-laguna.svg",
+          "id": "f6f3fd0d641ecfdf1b25d5a347088abf"
+        },
+        {
+          "path": "assets/Logos/fff-mark-alba.svg",
+          "id": "d18b361319f4bafc8b062e245af58fc3"
+        },
+        {
+          "path": "assets/Logos/fff-mark-tierra.svg",
+          "id": "e4861e0a0b2c2f3846e5b816e49ed8a4"
+        },
+        {
+          "path": "assets/Logos/fff-symbol-laguna.svg",
+          "id": "e767f49c6278d089bf98993373ba6af9"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "recetario.svg",
+        "objetivos.svg",
+        "registros.svg",
+        "panorama.svg",
+        "improvisacion.svg",
+        "lista-compras.svg",
+        "progreso.svg",
+        "entrenamiento.svg",
+        "calendario.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/recetario.svg",
+          "id": "97d1f2c44458c92738b650583a2747fd"
+        },
+        {
+          "path": "assets/Icons/objetivos.svg",
+          "id": "73bcc1dfb0d18d134670997e73f3b3d1"
+        },
+        {
+          "path": "assets/Icons/registros.svg",
+          "id": "34605ea38a7f0271f2aa14e61e907244"
+        },
+        {
+          "path": "assets/Icons/panorama.svg",
+          "id": "ce09c0048cce7fb89ae0590fa90bbf98"
+        },
+        {
+          "path": "assets/Icons/improvisacion.svg",
+          "id": "0ec8418b84ea63387b125cfc25cdaaf6"
+        },
+        {
+          "path": "assets/Icons/lista-compras.svg",
+          "id": "cb6ca48180440ff0ca883c92d277943c"
+        },
+        {
+          "path": "assets/Icons/progreso.svg",
+          "id": "4a7a87982777a4ed5a238b4af37c8aec"
+        },
+        {
+          "path": "assets/Icons/entrenamiento.svg",
+          "id": "36ebc46530214156c83aacc120c519b7"
+        },
+        {
+          "path": "assets/Icons/calendario.svg",
+          "id": "eb0e45c76aa7a32d6d00d1abd359e01e"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Icons/calendario.svg": {
+        "store": "blob",
+        "id": "eb0e45c76aa7a32d6d00d1abd359e01e",
+        "bytes": 287,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/entrenamiento.svg": {
+        "store": "blob",
+        "id": "36ebc46530214156c83aacc120c519b7",
+        "bytes": 253,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/improvisacion.svg": {
+        "store": "blob",
+        "id": "0ec8418b84ea63387b125cfc25cdaaf6",
+        "bytes": 328,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/lista-compras.svg": {
+        "store": "blob",
+        "id": "cb6ca48180440ff0ca883c92d277943c",
+        "bytes": 283,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/objetivos.svg": {
+        "store": "blob",
+        "id": "73bcc1dfb0d18d134670997e73f3b3d1",
+        "bytes": 323,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/panorama.svg": {
+        "store": "blob",
+        "id": "ce09c0048cce7fb89ae0590fa90bbf98",
+        "bytes": 313,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/progreso.svg": {
+        "store": "blob",
+        "id": "4a7a87982777a4ed5a238b4af37c8aec",
+        "bytes": 258,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/recetario.svg": {
+        "store": "blob",
+        "id": "97d1f2c44458c92738b650583a2747fd",
+        "bytes": 322,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/registros.svg": {
+        "store": "blob",
+        "id": "34605ea38a7f0271f2aa14e61e907244",
+        "bytes": 309,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/fff-mark-alba.svg": {
+        "store": "blob",
+        "id": "d18b361319f4bafc8b062e245af58fc3",
+        "bytes": 390,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/fff-mark-laguna.svg": {
+        "store": "blob",
+        "id": "f6f3fd0d641ecfdf1b25d5a347088abf",
+        "bytes": 390,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/fff-mark-tierra.svg": {
+        "store": "blob",
+        "id": "e4861e0a0b2c2f3846e5b816e49ed8a4",
+        "bytes": 390,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/fff-symbol-laguna.svg": {
+        "store": "blob",
+        "id": "e767f49c6278d089bf98993373ba6af9",
+        "bytes": 332,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 4178
+  }
+}

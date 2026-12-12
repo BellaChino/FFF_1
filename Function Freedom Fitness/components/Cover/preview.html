@@ -1,0 +1,57 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Function Freedom Fitness</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..800&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface, #F4FDD9); color: var(--ink, #251101); font-family: var(--font-sans, Manrope, sans-serif); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 300px; overflow: hidden; }
+  .band { position: absolute; top: 0; left: 0; width: 960px; height: 112px; }
+  .band svg { display: block; width: 960px; height: 112px; }
+  .laguna { fill: var(--brand-laguna, #104F55); }
+  .salvia { fill: var(--brand-salvia, #B2D0BC); }
+  .bruma { fill: var(--brand-bruma, #81A3B3); }
+  .deep { fill: var(--ink, #251101); }
+  .alba { fill: var(--brand-alba, #F4FDD9); }
+  .blk { rx: var(--radius-lg, 28px); }
+  .pill { rx: 8px; }
+  .words { position: absolute; left: var(--space-6, 24px); right: var(--space-6, 24px); bottom: var(--space-6, 24px); }
+  .name { margin: 0; font-family: var(--font-display, Fraunces, serif); font-size: 64px; line-height: .95; font-weight: 500; letter-spacing: -0.02em; font-variation-settings: 'opsz' 96; color: var(--ink, #251101); white-space: nowrap; }
+  .tag { margin: var(--space-3, 12px) 0 0 3px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-muted, #104F55); max-width: 440px; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="band" aria-hidden="true">
+    <svg viewBox="0 0 960 112" width="960" height="112">
+      <!--
+        blocks      brand-laguna 360×124 (the identity, largest) · brand-salvia 200×124 · ink 120×124 (Tierra; Alba in the dark theme) · brand-bruma 232×96 bleeding right — ≈36% of 960×300
+        arrangement top-band skeleton (the name is too wide for its zone): a strip of unequal slabs bled off the top edge, space-4 gutters, bottoms on two lines
+        pattern     a literal motif, the logo's three arms: 16-tall pills (rx = half = 8) stepping long → medium → short, salvia on laguna, alba on bruma, one salvia dot on the ink slab as the "F." full stop
+        scales      sides in space-2 multiples; gutters space-4; pill pitch space-6; corners radius-lg
+      -->
+      <rect class="laguna blk" x="24" y="-28" width="360" height="124" rx="28"/>
+      <rect class="salvia pill" x="56" y="16" width="216" height="16" rx="8"/>
+      <rect class="salvia pill" x="56" y="40" width="152" height="16" rx="8"/>
+      <rect class="salvia pill" x="56" y="64" width="88" height="16" rx="8"/>
+      <rect class="salvia pill" x="296" y="16" width="56" height="16" rx="8"/>
+      <rect class="salvia pill" x="296" y="40" width="40" height="16" rx="8"/>
+      <rect class="salvia pill" x="296" y="64" width="24" height="16" rx="8"/>
+      <rect class="salvia blk" x="400" y="-28" width="200" height="124" rx="28"/>
+      <rect class="deep blk" x="616" y="-28" width="120" height="124" rx="28"/>
+      <circle class="salvia" cx="696" cy="72" r="8"/>
+      <rect class="bruma blk" x="752" y="-28" width="232" height="100" rx="28"/>
+      <rect class="alba pill" x="784" y="16" width="120" height="16" rx="8"/>
+      <rect class="alba pill" x="784" y="40" width="80" height="16" rx="8"/>
+    </svg>
+  </div>
+  <div class="words">
+    <h1 class="name">Function Freedom Fitness</h1>
+    <p class="tag">Orden que te da libertad.</p>
+  </div>
+</div>
+</body>
+</html>

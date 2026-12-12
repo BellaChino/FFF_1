@@ -1,0 +1,42 @@
+<!-- @dsCard group="Marca" height=260 subtitle="Horizontal, apilado, abreviado y sobre Laguna" -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Logotipo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..800&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--surface, #F4FDD9); color: var(--ink, #251101); font-family: var(--font-sans, Manrope, sans-serif); }
+  .row { display: flex; gap: var(--space-6, 24px); align-items: stretch; padding: var(--space-6, 24px); flex-wrap: wrap; }
+  .tile { flex: 1 1 200px; min-height: 200px; border-radius: var(--radius-lg, 28px); border: 1px solid var(--line, rgba(37,17,1,.12)); display: flex; align-items: center; justify-content: center; padding: var(--space-6, 24px); box-sizing: border-box; }
+  .tile.deep { background: var(--surface-deep, #104F55); border-color: transparent; color: var(--on-deep, #F4FDD9); }
+  .mark .box { fill: var(--brand-laguna, #104F55); }
+  .mark .stroke { stroke: var(--brand-alba, #F4FDD9); }
+  .mark .dot { fill: var(--brand-salvia, #B2D0BC); }
+  .deep .mark .box { fill: var(--brand-alba, #F4FDD9); }
+  .deep .mark .stroke { stroke: var(--brand-laguna, #104F55); }
+  .deep .mark .dot { fill: var(--brand-bruma, #81A3B3); }
+  .h { display: flex; align-items: center; gap: 14px; }
+  .v { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .name { font-family: var(--font-display, Fraunces, serif); font-weight: 500; font-size: 22px; line-height: 1.05; letter-spacing: -0.01em; font-variation-settings: 'opsz' 36; }
+  .v .name { font-size: 24px; }
+  .abbr { font-weight: 800; font-size: 20px; letter-spacing: 0.12em; }
+  .cap { display: block; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted, #104F55); margin-bottom: var(--space-3, 12px); }
+  .deep .cap { color: var(--on-deep-muted, #B2D0BC); }
+  .wrap { display: flex; flex-direction: column; align-items: center; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="tile"><div class="wrap"><span class="cap">Horizontal</span>
+    <div class="h"><svg class="mark" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><rect class="box" width="64" height="64" rx="18"/><g class="stroke" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 49V15h24"/><path d="M21 27h17"/><path d="M21 39h10"/></g><circle class="dot" cx="44" cy="45" r="4"/></svg><div class="name">Function Freedom<br>Fitness</div></div></div></div>
+  <div class="tile"><div class="wrap"><span class="cap">Apilado</span>
+    <div class="v"><svg class="mark" viewBox="0 0 64 64" width="60" height="60" aria-hidden="true"><rect class="box" width="64" height="64" rx="18"/><g class="stroke" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 49V15h24"/><path d="M21 27h17"/><path d="M21 39h10"/></g><circle class="dot" cx="44" cy="45" r="4"/></svg><div class="name">Function<br>Freedom Fitness</div></div></div></div>
+  <div class="tile"><div class="wrap"><span class="cap">Abreviado</span>
+    <div class="h"><svg class="mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect class="box" width="64" height="64" rx="18"/><g class="stroke" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 49V15h24"/><path d="M21 27h17"/><path d="M21 39h10"/></g><circle class="dot" cx="44" cy="45" r="4"/></svg><div class="abbr">FFF</div></div></div></div>
+  <div class="tile deep"><div class="wrap"><span class="cap">Sobre Laguna</span>
+    <div class="h"><svg class="mark" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><rect class="box" width="64" height="64" rx="18"/><g class="stroke" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 49V15h24"/><path d="M21 27h17"/><path d="M21 39h10"/></g><circle class="dot" cx="44" cy="45" r="4"/></svg><div class="name">Function Freedom<br>Fitness</div></div></div></div>
+</div>
+</body>
+</html>
